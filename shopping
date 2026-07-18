@@ -1,0 +1,63 @@
+package main
+
+import "fmt"
+
+type Product struct {
+	Price       int
+	Number      string
+	NameProduct string
+}
+
+func main() {
+
+	fmt.Println("1. post an ad")
+	fmt.Println("2. view ads")
+	fmt.Println("3. exit")
+
+	var choice int
+	fmt.Scanln(&choice)
+
+	var product1 Product
+
+	if choice == 1 {
+
+		fmt.Printf("Enter the Product name: ")
+		var nameProduct string
+		fmt.Scanln(&nameProduct)
+
+		fmt.Printf("Enter your mobile number: ")
+		var number string
+		fmt.Scanln(&number)
+
+		fmt.Printf("Enter the product price: ")
+		var price int
+		fmt.Scanln(&price)
+
+		product1 = Product{
+			Price:       price,
+			Number:      number,
+			NameProduct: nameProduct,
+		}
+
+		fmt.Println("Product added:")
+		fmt.Println("Name:", product1.NameProduct)
+		fmt.Println("Price:", product1.Price)
+		fmt.Println("Phone:", product1.Number)
+	}
+
+	if choice == 2 {
+		// چک می‌کنیم آیا محصولی ثبت شده یا نه
+		if product1.NameProduct == "" {
+			fmt.Println("No product registered yet!")
+		} else {
+			fmt.Println("Product info:")
+			fmt.Println("Name:", product1.NameProduct)
+			fmt.Println("Price:", product1.Price)
+			fmt.Println("Phone:", product1.Number)
+		}
+	}
+
+	if choice == 3 {
+		fmt.Println("Goodbye!")
+	}
+}
